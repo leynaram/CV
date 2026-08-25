@@ -1,1276 +1,151 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Leyna Rahmouni | Portfolio</title>
-
-    <!-- Swiper CSS -->
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
-
-    <!-- Box Icons -->
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
-        rel="stylesheet">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio cybersécurité de Leyna Rahmouni — SOC, DevSecOps, GRC, forensic, IA et automatisation." />
+  <title>Leyna Rahmouni // Cyber Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+  <canvas id="networkCanvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
 
-    <!-- ================= HEADER ================= -->
+  <div id="bootScreen" class="boot-screen" aria-hidden="true">
+    <div class="boot-shell">
+      <p>> INITIALIZING PORTFOLIO_NODE...</p>
+      <p>> LOADING EXPERIENCE_LOGS...</p>
+      <p>> VERIFYING PROJECT_SIGNATURES...</p>
+      <p>> STATUS: <span>ACCESS GRANTED</span></p>
+    </div>
+  </div>
 
-    <header class="header">
+  <header class="topbar">
+    <a href="#home" class="brand" aria-label="Accueil">
+      <span class="brand-mark">LR</span>
+      <span class="brand-copy"><strong>LEYNA.RAHMOUNI</strong><small>SECURITY_PROFILE // ONLINE</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#about">PROFILE</a><a href="#experience">LOGS</a><a href="#skills">MATRIX</a><a href="#projects">CASES</a><a href="#education">CERTS</a><a href="#contact">CONTACT</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="recruiterMode" class="ghost-btn" type="button">RECRUITER MODE</button>
+      <button id="terminalToggle" class="terminal-btn" type="button">_ TERMINAL</button>
+    </div>
+  </header>
 
-        <a href="#home" class="logo">
-            Portofolio<span>.</span>
-        </a>
-
-        <nav class="navbar">
-            <a href="#home" class="active">Accueil</a>
-            <a href="#about">À propos</a>
-            <a href="#experience">Expériences</a>
-            <a href="#skills">Compétences</a>
-            <a href="#business">Entreprise</a>
-            <a href="#projects">Projets</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-        <div class="bx bx-moon" id="darkMode-icon"></div>
-
-        <div class="bx bx-menu" id="menu-icon"></div>
-
-    </header>
-
-
-    <!-- ================= ACCUEIL ================= -->
-
-    <section class="home" id="home">
-
-        <div class="home-content">
-
-            <h3>Bonjour, je suis</h3>
-
-            <h1>Leyna Rahmouni</h1>
-
-            <h2>
-                Ingénieure Cybersécurité en formation
-            </h2>
-
-            <p>
-                Passionnée par la cybersécurité, le DevSecOps,
-                l'intelligence artificielle et l'entrepreneuriat.
-                J'évolue aujourd'hui sur des problématiques de SOC,
-                gestion des vulnérabilités, conformité réglementaire
-                et automatisation de la sécurité.
-            </p>
-
-
-            <!-- Réseaux -->
-
-            <div class="social-media">
-
-                <a href="mailto:leyna.rahmouni@outlook.fr"
-                    aria-label="Email">
-                    <i class='bx bx-envelope'></i>
-                </a>
-
-                <a href="https://www.instagram.com/leyna.png/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram">
-                    <i class='bx bxl-instagram-alt'></i>
-                </a>
-
-                <a href="https://www.linkedin.com/in/leynarahmouni"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn">
-                    <i class='bx bxl-linkedin'></i>
-                </a>
-
-                <a href="https://github.com/leynaram"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub">
-                    <i class='bx bxl-github'></i>
-                </a>
-
-            </div>
-
-
-            <div class="home-buttons">
-
-                <a href="CV_Leyna_Rahmouni.pdf"
-                    class="btn"
-                    download>
-                    Télécharger mon CV
-                </a>
-
-                <a href="#projects"
-                    class="btn">
-                    Voir mes projets
-                </a>
-
-            </div>
-
+  <main>
+    <section id="home" class="hero section">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span></span> IDENTITY VERIFIED</div>
+          <p class="mono muted">root@portfolio:~$ whoami</p>
+          <h1>LEYNA<br><span>RAHMOUNI</span></h1>
+          <p class="hero-title">Ingénieure Cybersécurité en formation</p>
+          <p class="hero-text">SOC, DevSecOps, forensic, gestion des vulnérabilités, conformité, IA et automatisation. J'aime construire des systèmes qui relient sécurité, produit et impact opérationnel.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="primary-btn">OPEN CASE FILES</a>
+            <a href="assets/CV_Leyna_Rahmouni.pdf" class="secondary-btn" download>DOWNLOAD CV</a>
+          </div>
+          <div class="quick-links mono">
+            <a href="mailto:leyna.rahmouni@outlook.fr">MAIL</a>
+            <a href="https://www.linkedin.com/in/leynarahmouni" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+            <a href="https://github.com/leynaram" target="_blank" rel="noopener noreferrer">GITHUB</a>
+          </div>
         </div>
 
-
-        <!-- Cercle métiers -->
-
-        <div class="profession-container">
-
-            <div class="profession-box">
-
-
-                <div class="profession"
-                    style="--i:0;">
-
-                    <i class='bx bx-shield-quarter'></i>
-
-                    <h3>
-                        Cybersécurité
-                    </h3>
-
-                </div>
-
-
-                <div class="profession"
-                    style="--i:1;">
-
-                    <i class='bx bx-code-alt'></i>
-
-                    <h3>
-                        DevSecOps
-                    </h3>
-
-                </div>
-
-
-                <div class="profession"
-                    style="--i:2;">
-
-                    <i class='bx bx-bot'></i>
-
-                    <h3>
-                        IA & Automatisation
-                    </h3>
-
-                </div>
-
-
-                <div class="profession"
-                    style="--i:3;">
-
-                    <i class='bx bx-briefcase-alt-2'></i>
-
-                    <h3>
-                        Entrepreneuse
-                    </h3>
-
-                </div>
-
-
-                <div class="circle"></div>
-
+        <div class="hero-panel reveal">
+          <div class="panel-head"><span>LIVE_SECURITY_PROFILE</span><span class="status-dot">ONLINE</span></div>
+          <div class="identity-card">
+            <div class="avatar-frame">
+              <img src="assets/profile.png" alt="Portrait de Leyna Rahmouni" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+              <div class="avatar-fallback">LR</div>
             </div>
-
-
-            <div class="overlay"></div>
-
+            <div><p class="mono small muted">PRIMARY TRACK</p><h2>Cybersecurity / DevSecOps</h2><p class="muted">Paris · France</p></div>
+          </div>
+          <div class="telemetry">
+            <div><span>FOCUS</span><strong>SOC + GRC</strong></div><div><span>STATUS</span><strong>ACTIVE</strong></div><div><span>LANG</span><strong>FR / EN / ES</strong></div><div><span>BUILD</span><strong>2026.08</strong></div>
+          </div>
+          <div class="mini-terminal mono">
+            <p><span>$</span> detect --profile Leyna</p>
+            <p>> threat_analysis............. READY</p><p>> compliance_engine........... READY</p><p>> forensic_mode............... READY</p><p>> automation_stack............ READY</p><p class="cursor-line">> awaiting recruiter input <span class="cursor">█</span></p>
+          </div>
         </div>
-
-
-        <!-- Photo -->
-
-        <div class="home-img">
-
-            <img src="images/home.png"
-                alt="Leyna Rahmouni">
-
-        </div>
-
+      </div>
     </section>
 
-
-
-    <!-- ================= A PROPOS ================= -->
-
-    <section class="about" id="about">
-
-
-        <div class="about-img">
-
-            <img src="IMG_3827.png"
-                alt="Leyna Rahmouni">
-
-        </div>
-
-
-        <div class="about-content">
-
-
-            <h2 class="heading">
-
-                À <span>propos</span>
-
-            </h2>
-
-
-            <h3>
-                Cybersécurité, IA et entrepreneuriat.
-            </h3>
-
-
-            <p>
-                Je poursuis actuellement mon parcours en cybersécurité
-                et intégrerai le cursus Ingénieure Cybersécurité
-                CyberUniversité / ECE.
-            </p>
-
-
-            <p>
-                Mon parcours professionnel m'a permis de travailler
-                sur plusieurs dimensions de la sécurité des systèmes
-                d'information : DevSecOps, analyse SOC,
-                investigation forensic, gestion des vulnérabilités,
-                administration d'infrastructures et conformité
-                réglementaire.
-            </p>
-
-
-            <p>
-                J'ai notamment travaillé sur des problématiques liées
-                à PCI DSS, DORA, SWIFT CSP, RGPD, NIS2 et ISO 27001,
-                ainsi que sur des environnements SIEM basés sur
-                Wazuh et ELK.
-            </p>
-
-
-            <p>
-                En parallèle, je développe plusieurs projets techniques,
-                dont ARIA, un agent IA dédié à la cybersécurité,
-                et Commucard, ma propre solution SaaS de fidélité
-                digitale destinée aux commerçants.
-            </p>
-
-
-            <p>
-                J'apprécie particulièrement les projets dans lesquels
-                je peux combiner sécurité, développement,
-                automatisation, produit et créativité.
-            </p>
-
-        </div>
-
+    <section id="about" class="section">
+      <div class="section-heading reveal"><p class="mono section-index">01 // PROFILE</p><h2>Security profile</h2><p>Un profil hybride entre sécurité opérationnelle, conformité, développement et automatisation.</p></div>
+      <div class="profile-layout">
+        <article class="glass-card reveal">
+          <p class="mono card-label">PROFILE_SUMMARY.md</p><h3>De la détection à la gouvernance.</h3>
+          <p>Mon parcours m'a amenée à intervenir sur l'analyse SOC, l'investigation forensic, le déploiement et l'exploitation de SIEM, la gestion des vulnérabilités, l'administration d'infrastructures et la conformité réglementaire.</p>
+          <p>J'ai travaillé sur des problématiques liées à PCI DSS, DORA, SWIFT CSP, RGPD, NIS2 et ISO 27001, tout en développant des projets mêlant cybersécurité, IA, APIs et automatisation.</p>
+        </article>
+        <div class="profile-stats reveal"><div class="stat-card"><strong>SOC</strong><span>Alert triage · SIEM · IR</span></div><div class="stat-card"><strong>FORENSIC</strong><span>Logs · IOC · Timeline</span></div><div class="stat-card"><strong>GRC</strong><span>DORA · PCI DSS · ISO 27001</span></div><div class="stat-card"><strong>AUTOMATION</strong><span>Python · APIs · LLM</span></div></div>
+      </div>
     </section>
 
-
-
-    <!-- ================= EXPERIENCES ================= -->
-
-    <section class="services" id="experience">
-
-
-        <h2 class="heading">
-
-            Mes <span>expériences</span>
-
-        </h2>
-
-
-        <div class="services-container">
-
-
-            <!-- Lemonway -->
-
-            <div class="services-box">
-
-                <i class='bx bx-shield-quarter'></i>
-
-                <h3>
-                    Ingénieure Sécurité DevSecOps
-                </h3>
-
-                <h4>
-                    Lemonway
-                </h4>
-
-                <p>
-                    Fintech réglementée ACPR.
-                    Pilotage d'audits de sécurité,
-                    suivi des recommandations et des plans
-                    de remédiation, gestion des vulnérabilités
-                    et participation aux travaux de conformité.
-                </p>
-
-                <p>
-                    Mise en conformité PCI DSS, DORA et SWIFT CSP,
-                    déploiement d'une infrastructure Wi-Fi sécurisée,
-                    administration Jira et mise en place
-                    d'un SIEM Wazuh.
-                </p>
-
-                <p>
-                    Analyse SOC, triage et qualification
-                    des alertes ainsi que participation
-                    à la réponse aux incidents de sécurité.
-                </p>
-
-            </div>
-
-
-
-            <!-- Careside -->
-
-            <div class="services-box">
-
-                <i class='bx bx-support'></i>
-
-                <h3>
-                    Support Logiciel & Chargée de mission RSSI
-                </h3>
-
-                <h4>
-                    Careside
-                </h4>
-
-                <p>
-                    Gestion du support applicatif via Jira
-                    dans le respect des SLA :
-                    priorisation, escalade et clôture
-                    des tickets.
-                </p>
-
-                <p>
-                    Participation à la politique de sécurité
-                    de l'entreprise et rédaction
-                    de procédures relatives à la gestion
-                    des accès, aux mots de passe
-                    et aux incidents.
-                </p>
-
-            </div>
-
-
-
-            <!-- ESSEC -->
-
-            <div class="services-box">
-
-                <i class='bx bx-terminal'></i>
-
-                <h3>
-                    DevOps & DevSecOps
-                </h3>
-
-                <h4>
-                    ESSEC Business School
-                </h4>
-
-                <p>
-                    Déploiement d'un SIEM ELK avec
-                    centralisation des logs,
-                    création de dashboards
-                    et détection d'anomalies.
-                </p>
-
-                <p>
-                    Investigation forensic,
-                    corrélation de logs multi-sources,
-                    identification d'IOC
-                    et recommandations de remédiation.
-                </p>
-
-                <p>
-                    Scans Nmap, analyse réseau
-                    et durcissement d'environnements
-                    Windows et Linux.
-                </p>
-
-            </div>
-
-
-
-            <!-- Ancienne expérience -->
-
-            <div class="services-box">
-
-                <i class='bx bx-group'></i>
-
-                <h3>
-                    Expérience relation client
-                </h3>
-
-                <h4>
-                    Youpiii Auto École
-                </h4>
-
-                <p>
-                    Accompagnement de la clientèle,
-                    organisation des emplois du temps
-                    et gestion de différents outils
-                    numériques utilisés par l'entreprise.
-                </p>
-
-            </div>
-
-
-        </div>
-
+    <section id="experience" class="section">
+      <div class="section-heading reveal"><p class="mono section-index">02 // EXPERIENCE_LOGS</p><h2>Operational timeline</h2><p>Chaque expérience est présentée comme un journal d'activité.</p></div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><div class="time-node"></div><div class="timeline-meta mono">2025 → NOW // LEMONWAY</div><div class="glass-card"><div class="case-header"><div><p class="mono card-label">LOG_ID: LW-SEC-01</p><h3>Ingénieure Sécurité DevSecOps</h3></div><span class="severity">ACTIVE</span></div><p>Fintech réglementée ACPR.</p><ul><li>Pilotage d'audits de sécurité et suivi des plans de remédiation.</li><li>Gestion des vulnérabilités et travaux de conformité PCI DSS, DORA et SWIFT CSP.</li><li>Analyse SOC, triage d'alertes et participation à la réponse aux incidents.</li><li>Déploiement d'un SIEM Wazuh et d'une infrastructure Wi‑Fi sécurisée.</li></ul></div></article>
+        <article class="timeline-item reveal"><div class="time-node"></div><div class="timeline-meta mono">2024 → 2025 // CARESIDE</div><div class="glass-card"><p class="mono card-label">LOG_ID: CS-RSSI-02</p><h3>Support Logiciel & Chargée de mission RSSI</h3><ul><li>Support applicatif via Jira, priorisation, escalade et clôture selon SLA.</li><li>Contribution à la politique de sécurité et à la rédaction de procédures.</li><li>Gestion des accès, politique de mots de passe et gestion des incidents.</li></ul></div></article>
+        <article class="timeline-item reveal"><div class="time-node"></div><div class="timeline-meta mono">2023 → 2024 // ESSEC</div><div class="glass-card"><p class="mono card-label">LOG_ID: ESSEC-DSO-03</p><h3>DevOps & DevSecOps</h3><ul><li>Déploiement d'un SIEM ELK et création de dashboards de supervision.</li><li>Investigation forensic, corrélation de logs et identification d'IOC.</li><li>Scans Nmap, analyse réseau et durcissement Windows/Linux.</li></ul></div></article>
+      </div>
     </section>
 
-
-
-    <!-- ================= COMPETENCES ================= -->
-
-    <section class="services" id="skills">
-
-
-        <h2 class="heading">
-
-            Mes <span>compétences</span>
-
-        </h2>
-
-
-        <div class="services-container">
-
-
-            <div class="services-box">
-
-                <i class='bx bx-radar'></i>
-
-                <h3>
-                    SOC & SIEM
-                </h3>
-
-                <p>
-                    Wazuh
-                    <br>
-                    ELK Stack
-                    <br>
-                    Analyse de logs
-                    <br>
-                    Triage d'alertes
-                    <br>
-                    Investigation forensic
-                    <br>
-                    Réponse aux incidents
-                </p>
-
-            </div>
-
-
-
-            <div class="services-box">
-
-                <i class='bx bx-check-shield'></i>
-
-                <h3>
-                    GRC & Conformité
-                </h3>
-
-                <p>
-                    ISO 27001
-                    <br>
-                    PCI DSS
-                    <br>
-                    DORA
-                    <br>
-                    RGPD
-                    <br>
-                    NIS2
-                    <br>
-                    SWIFT CSP
-                </p>
-
-            </div>
-
-
-
-            <div class="services-box">
-
-                <i class='bx bx-cloud'></i>
-
-                <h3>
-                    Cloud & Infrastructure
-                </h3>
-
-                <p>
-                    Microsoft Azure
-                    <br>
-                    Cloudflare WAF / DDoS
-                    <br>
-                    Administration système
-                    <br>
-                    Administration réseau
-                    <br>
-                    Wi-Fi sécurisé
-                    <br>
-                    Gestion des vulnérabilités
-                </p>
-
-            </div>
-
-
-
-            <div class="services-box">
-
-                <i class='bx bx-code-block'></i>
-
-                <h3>
-                    Développement
-                </h3>
-
-                <p>
-                    Python
-                    <br>
-                    Flask
-                    <br>
-                    PHP
-                    <br>
-                    JavaScript
-                    <br>
-                    HTML / CSS
-                    <br>
-                    API REST
-                </p>
-
-            </div>
-
-
-
-            <div class="services-box">
-
-                <i class='bx bx-bot'></i>
-
-                <h3>
-                    IA & Automatisation
-                </h3>
-
-                <p>
-                    LLM
-                    <br>
-                    Groq
-                    <br>
-                    Mistral
-                    <br>
-                    Agents IA
-                    <br>
-                    Automatisation
-                    <br>
-                    Intégration API
-                </p>
-
-            </div>
-
-
-
-            <div class="services-box">
-
-                <i class='bx bx-network-chart'></i>
-
-                <h3>
-                    Outils Cyber
-                </h3>
-
-                <p>
-                    Microsoft Defender
-                    <br>
-                    Nmap
-                    <br>
-                    Jira
-                    <br>
-                    Wazuh
-                    <br>
-                    ELK
-                    <br>
-                    Cloudflare
-                </p>
-
-            </div>
-
-
-        </div>
-
+    <section id="skills" class="section">
+      <div class="section-heading reveal"><p class="mono section-index">03 // CAPABILITY_MATRIX</p><h2>Skill matrix</h2><p>Une lecture rapide des domaines dans lesquels j'interviens.</p></div>
+      <div class="matrix reveal">
+        <div class="matrix-row matrix-head"><span>DOMAIN</span><span>TOOLS / FRAMEWORKS</span><span>LEVEL</span></div>
+        <div class="matrix-row"><span>SOC & SIEM</span><span>Wazuh · ELK · Microsoft Defender · Log analysis</span><span class="meter"><i style="--w:88%"></i></span></div>
+        <div class="matrix-row"><span>FORENSIC</span><span>Timeline · IOC · Windows/Linux logs · Network analysis</span><span class="meter"><i style="--w:82%"></i></span></div>
+        <div class="matrix-row"><span>GRC</span><span>ISO 27001 · PCI DSS · DORA · RGPD · NIS2 · SWIFT CSP</span><span class="meter"><i style="--w:90%"></i></span></div>
+        <div class="matrix-row"><span>INFRA</span><span>Azure · Cloudflare · WAF/DDoS · Nmap · Network admin</span><span class="meter"><i style="--w:78%"></i></span></div>
+        <div class="matrix-row"><span>DEV</span><span>Python · Flask · JavaScript · PHP · HTML/CSS · REST APIs</span><span class="meter"><i style="--w:80%"></i></span></div>
+        <div class="matrix-row"><span>AI / AUTO</span><span>LLM · Groq · Mistral · Agents · API integration</span><span class="meter"><i style="--w:84%"></i></span></div>
+      </div>
     </section>
 
-
-
-    <!-- ================= ENTREPRISE ================= -->
-
-    <section class="services" id="business">
-
-
-        <h2 class="heading">
-
-            Mon <span>entreprise</span>
-
-        </h2>
-
-
-        <div class="services-container">
-
-
-            <div class="services-box business-box">
-
-                <i class='bx bx-wallet'></i>
-
-
-                <h3>
-                    Commucard
-                </h3>
-
-
-                <h4>
-                    Fondatrice & Développeuse
-                </h4>
-
-
-                <p>
-                    Commucard est une solution SaaS
-                    de fidélité digitale destinée
-                    aux commerces de proximité.
-                </p>
-
-
-                <p>
-                    Elle permet aux commerçants
-                    de proposer une carte de fidélité
-                    directement intégrée
-                    à Apple Wallet et Google Wallet,
-                    sans nécessiter l'installation
-                    d'une application dédiée.
-                </p>
-
-
-                <p>
-                    J'ai développé l'ensemble
-                    de la solution :
-                    génération des cartes Wallet,
-                    QR codes, gestion des tampons,
-                    récompenses, espace commerçant,
-                    notifications push,
-                    base de données,
-                    abonnements et paiements.
-                </p>
-
-
-                <p>
-                    Le projet intègre également
-                    des fonctionnalités d'automatisation
-                    et d'intelligence artificielle
-                    pour accompagner les commerçants
-                    dans leur stratégie de fidélisation.
-                </p>
-
-
-                <a href="https://commucard.fr"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn">
-
-                    Découvrir Commucard
-
-                </a>
-
-            </div>
-
-
-        </div>
-
+    <section id="projects" class="section">
+      <div class="section-heading reveal"><p class="mono section-index">04 // CASE_FILES</p><h2>Selected case files</h2><p>Des projets techniques présentés comme des dossiers d'investigation.</p></div>
+      <div class="project-filters reveal" role="group" aria-label="Filtres projets"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="cyber">CYBER</button><button class="filter" data-filter="automation">AUTOMATION</button><button class="filter" data-filter="product">PRODUCT</button></div>
+      <div class="case-grid">
+        <article class="case-card reveal" data-category="automation product"><div class="case-number mono">CASE #JP-001</div><div class="case-top"><span>JOBPILOT</span><span class="case-state">CLOSED / V1</span></div><h3>Job search & application tracking</h3><p>Outil local de recherche et suivi de candidatures : recherche multi-source, Kanban, connexion Gmail/Outlook, classification des mails de recrutement et mise à jour automatique du pipeline.</p><div class="tags"><span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>OAuth</span></div><a href="https://github.com/leynaram/JobPilot" target="_blank" rel="noopener noreferrer" class="case-link">OPEN REPOSITORY →</a></article>
+        <article class="case-card reveal" data-category="cyber automation"><div class="case-number mono">CASE #ARIA-002</div><div class="case-top"><span>ARIA</span><span class="case-state">R&D</span></div><h3>Cybersecurity AI Agent</h3><p>Agent IA de cybersécurité intégrant Microsoft Defender, Cloudflare WAF, Jira, OSINT et des modules de conformité RGPD / NIS2 / DORA.</p><div class="tags"><span>Python</span><span>LLM</span><span>APIs</span><span>Security</span></div><a href="#contact" class="case-link">REQUEST DETAILS →</a></article>
+        <article class="case-card reveal" data-category="product automation"><div class="case-number mono">CASE #CC-003</div><div class="case-top"><span>COMMUCARD</span><span class="case-state">FOUNDER</span></div><h3>Digital loyalty SaaS</h3><p>Solution de fidélité digitale avec Apple Wallet, Google Wallet, QR codes, espace commerçant, notifications push et automatisation marketing.</p><div class="tags"><span>Wallet</span><span>API</span><span>SaaS</span><span>Payments</span></div><a href="https://commucard.fr" target="_blank" rel="noopener noreferrer" class="case-link">OPEN PROJECT →</a></article>
+        <article class="case-card reveal" data-category="cyber"><div class="case-number mono">CASE #SOC-004</div><div class="case-top"><span>SOC / SIEM</span><span class="case-state">FIELD WORK</span></div><h3>Detection & investigation</h3><p>Centralisation de logs, détection d'anomalies, triage d'alertes, corrélation multi-source, recherche d'IOC et investigation forensic.</p><div class="tags"><span>Wazuh</span><span>ELK</span><span>IOC</span><span>IR</span></div><a href="#experience" class="case-link">VIEW LOGS →</a></article>
+      </div>
     </section>
 
-
-
-    <!-- ================= PROJETS ================= -->
-
-    <section class="portfolio" id="projects">
-
-
-        <h2 class="heading">
-
-            Mes <span>projets</span>
-
-        </h2>
-
-
-        <div class="portfolio-container">
-
-
-            <!-- ARIA -->
-
-            <div class="portfolio-box">
-
-                <div class="project-icon">
-
-                    <i class='bx bx-bot'></i>
-
-                </div>
-
-
-                <div class="portfolio-layer">
-
-                    <h4>
-                        ARIA
-                    </h4>
-
-                    <p>
-                        Agent IA de cybersécurité
-                        conçu et développé en autonomie.
-                    </p>
-
-                    <p>
-                        Intégration de Microsoft Defender,
-                        Cloudflare WAF, Jira,
-                        modules OSINT et conformité
-                        RGPD / NIS2 / DORA.
-                    </p>
-
-
-                    <a href="#experience"
-                        title="Découvrir ARIA">
-
-                        <i class='bx bx-link-external'></i>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- Commucard -->
-
-            <div class="portfolio-box">
-
-                <div class="project-icon">
-
-                    <i class='bx bx-wallet'></i>
-
-                </div>
-
-
-                <div class="portfolio-layer">
-
-                    <h4>
-                        Commucard
-                    </h4>
-
-                    <p>
-                        Solution SaaS
-                        de fidélité digitale avec
-                        Apple Wallet,
-                        Google Wallet,
-                        QR codes et espace commerçant.
-                    </p>
-
-
-                    <a href="https://commucard.fr"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Voir Commucard">
-
-                        <i class='bx bx-link-external'></i>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- Jeu -->
-
-            <div class="portfolio-box">
-
-                <div class="project-icon">
-
-                    <i class='bx bx-joystick'></i>
-
-                </div>
-
-
-                <div class="portfolio-layer">
-
-                    <h4>
-                        Projet Jeu
-                    </h4>
-
-                    <p>
-                        Une expérience interactive
-                        développée sous la forme
-                        d'une page web dédiée.
-                    </p>
-
-
-                    <a href="index1.html"
-                        title="Lancer le jeu">
-
-                        <i class='bx bx-play-circle'></i>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- SIEM -->
-
-            <div class="portfolio-box">
-
-                <div class="project-icon">
-
-                    <i class='bx bx-radar'></i>
-
-                </div>
-
-
-                <div class="portfolio-layer">
-
-                    <h4>
-                        SOC & SIEM
-                    </h4>
-
-                    <p>
-                        Travaux autour de Wazuh
-                        et ELK :
-                        centralisation des logs,
-                        analyse d'alertes,
-                        corrélation,
-                        investigation
-                        et recherche d'IOC.
-                    </p>
-
-
-                    <a href="#experience"
-                        title="Voir mon expérience SOC">
-
-                        <i class='bx bx-link-external'></i>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- Forensic -->
-
-            <div class="portfolio-box">
-
-                <div class="project-icon">
-
-                    <i class='bx bx-search-alt'></i>
-
-                </div>
-
-
-                <div class="portfolio-layer">
-
-                    <h4>
-                        Investigation Forensic
-                    </h4>
-
-                    <p>
-                        Analyse de logs multi-sources,
-                        investigation d'activités suspectes
-                        et identification d'indicateurs
-                        de compromission.
-                    </p>
-
-
-                    <a href="#experience">
-
-                        <i class='bx bx-link-external'></i>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- GRC -->
-
-            <div class="portfolio-box">
-
-                <div class="project-icon">
-
-                    <i class='bx bx-file'></i>
-
-                </div>
-
-
-                <div class="portfolio-layer">
-
-                    <h4>
-                        GRC & Conformité
-                    </h4>
-
-                    <p>
-                        Travaux liés à PCI DSS,
-                        DORA, SWIFT CSP,
-                        RGPD, NIS2
-                        et ISO 27001.
-                    </p>
-
-
-                    <a href="#skills">
-
-                        <i class='bx bx-link-external'></i>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-
-        </div>
-
+    <section id="education" class="section">
+      <div class="section-heading reveal"><p class="mono section-index">05 // EDUCATION_CERTS</p><h2>Credentials</h2><p>Formation et certifications.</p></div>
+      <div class="credential-grid">
+        <article class="credential reveal"><span class="mono">EDU-01</span><h3>Ingénieure Cybersécurité</h3><p>CyberUniversité / ECE</p><small>2026 — 2028</small></article>
+        <article class="credential reveal"><span class="mono">EDU-02</span><h3>Administrateur Cyber</h3><p>CyberUniversité</p><small>2025 — 2026</small></article>
+        <article class="credential reveal"><span class="mono">EDU-03</span><h3>Double Bachelor</h3><p>Management & Cybersécurité</p><small>CyberManagement School · 2023 — 2025</small></article>
+        <article class="credential reveal"><span class="mono">CERT-01</span><h3>ISO 27001 Lead Auditor</h3><p>Certification</p><small>2026</small></article>
+        <article class="credential reveal"><span class="mono">CERT-02</span><h3>Agile Master</h3><p>Certification obtenue</p><small>2025</small></article>
+        <article class="credential reveal"><span class="mono">CERT-03</span><h3>Security+ / Cisco Pentest</h3><p>En cours</p><small>ACTIVE LEARNING</small></article>
+      </div>
     </section>
 
-
-
-    <!-- ================= FORMATION ================= -->
-
-    <section class="services" id="education">
-
-
-        <h2 class="heading">
-
-            Ma <span>formation</span>
-
-        </h2>
-
-
-        <div class="services-container">
-
-
-            <div class="services-box">
-
-                <i class='bx bx-graduation'></i>
-
-                <h3>
-                    Ingénieure Cybersécurité
-                </h3>
-
-                <h4>
-                    CyberUniversité / ECE
-                </h4>
-
-                <p>
-                    2026 — 2028
-                </p>
-
-            </div>
-
-
-
-            <div class="services-box">
-
-                <i class='bx bx-shield'></i>
-
-                <h3>
-                    Administrateur Cyber
-                </h3>
-
-                <h4>
-                    CyberUniversité
-                </h4>
-
-                <p>
-                    2025 — 2026
-                </p>
-
-            </div>
-
-
-
-            <div class="services-box">
-
-                <i class='bx bx-book'></i>
-
-                <h3>
-                    Double Bachelor
-                </h3>
-
-                <h4>
-                    Management & Cybersécurité
-                </h4>
-
-                <p>
-                    CyberManagement School
-                    <br>
-                    2023 — 2025
-                </p>
-
-            </div>
-
-
-        </div>
-
+    <section id="contact" class="section contact-section">
+      <div class="section-heading reveal"><p class="mono section-index">06 // SECURE_CHANNEL</p><h2>Open a channel</h2><p>Une opportunité, une collaboration ou simplement envie d'échanger ?</p></div>
+      <div class="contact-shell reveal"><div><p class="mono muted">connection_status: AVAILABLE</p><h3>Parlons sécurité, produit ou automatisation.</h3><p>Je suis disponible pour échanger autour d'opportunités, de projets techniques et de sujets cybersécurité.</p></div><div class="contact-actions"><a href="mailto:leyna.rahmouni@outlook.fr" class="primary-btn">SEND EMAIL</a><a href="https://www.linkedin.com/in/leynarahmouni" target="_blank" rel="noopener noreferrer" class="secondary-btn">OPEN LINKEDIN</a></div></div>
     </section>
+  </main>
 
+  <footer><p class="mono">© 2026 LEYNA RAHMOUNI // PORTFOLIO_NODE</p><p class="mono muted">SYSTEM STATUS: OPERATIONAL</p></footer>
 
-
-    <!-- ================= CERTIFICATIONS ================= -->
-
-    <section class="services" id="certifications">
-
-
-        <h2 class="heading">
-
-            Mes <span>certifications</span>
-
-        </h2>
-
-
-        <div class="services-container">
-
-
-            <div class="services-box">
-
-                <i class='bx bx-certification'></i>
-
-                <h3>
-                    ISO 27001
-                </h3>
-
-                <p>
-                    Lead Auditor
-                    <br>
-                    2026
-                </p>
-
-            </div>
-
-
-
-            <div class="services-box">
-
-                <i class='bx bx-task'></i>
-
-                <h3>
-                    Agile Master
-                </h3>
-
-                <p>
-                    Certification obtenue
-                    <br>
-                    2025
-                </p>
-
-            </div>
-
-
-
-            <div class="services-box">
-
-                <i class='bx bx-target-lock'></i>
-
-                <h3>
-                    Cisco Pentest
-                </h3>
-
-                <p>
-                    Certification
-                    actuellement en cours.
-                </p>
-
-            </div>
-
-
-
-            <div class="services-box">
-
-                <i class='bx bx-shield-alt-2'></i>
-
-                <h3>
-                    CompTIA Security+
-                </h3>
-
-                <p>
-                    Certification
-                    actuellement en cours.
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </section>
-
-
-
-    <!-- ================= CONTACT ================= -->
-
-    <section class="contact" id="contact">
-
-
-        <h2 class="heading">
-
-            Me <span>contacter</span>
-
-        </h2>
-
-
-        <p class="contact-intro">
-
-            Une opportunité, une collaboration
-            ou simplement envie d'échanger ?
-            N'hésitez pas à me contacter.
-
-        </p>
-
-
-        <form action="mailto:leyna.rahmouni@outlook.fr"
-            method="post"
-            enctype="text/plain">
-
-
-            <div class="input-box">
-
-                <input type="text"
-                    name="nom"
-                    placeholder="Nom complet"
-                    required>
-
-
-                <input type="email"
-                    name="email"
-                    placeholder="Adresse Email"
-                    required>
-
-            </div>
-
-
-            <div class="input-box">
-
-                <input type="tel"
-                    name="telephone"
-                    placeholder="Numéro de téléphone">
-
-
-                <input type="text"
-                    name="sujet"
-                    placeholder="Sujet"
-                    required>
-
-            </div>
-
-
-            <textarea name="message"
-                cols="30"
-                rows="10"
-                placeholder="Votre message"
-                required></textarea>
-
-
-            <input type="submit"
-                value="Envoyer un message"
-                class="btn">
-
-        </form>
-
-
-        <div class="contact-links">
-
-            <a href="mailto:leyna.rahmouni@outlook.fr">
-
-                <i class='bx bx-envelope'></i>
-
-                leyna.rahmouni@outlook.fr
-
-            </a>
-
-
-            <a href="https://www.linkedin.com/in/leynarahmouni"
-                target="_blank"
-                rel="noopener noreferrer">
-
-                <i class='bx bxl-linkedin'></i>
-
-                LinkedIn
-
-            </a>
-
-
-            <a href="https://github.com/leynaram"
-                target="_blank"
-                rel="noopener noreferrer">
-
-                <i class='bx bxl-github'></i>
-
-                GitHub
-
-            </a>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer class="footer">
-
-
-        <div class="footer-text">
-
-            <p>
-                Développé avec ♥ par Leyna Rahmouni.
-            </p>
-
-        </div>
-
-
-        <div class="footer-iconTop">
-
-            <a href="#home"
-                aria-label="Retour en haut">
-
-                <i class='bx bx-up-arrow-alt'></i>
-
-            </a>
-
-        </div>
-
-
-    </footer>
-
-
-
-    <!-- Scroll Reveal -->
-
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-
-    <!-- Swiper JS -->
-
-    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-
-
-    <!-- JS -->
-
-    <script src="script.js"></script>
-
-
+  <aside id="terminalPanel" class="terminal-panel" aria-hidden="true">
+    <div class="terminal-window"><div class="terminal-head"><span>portfolio-terminal</span><button id="terminalClose" aria-label="Fermer le terminal">×</button></div><div id="terminalOutput" class="terminal-output mono"><p>Leyna Security Shell v1.0</p><p>Type <strong>help</strong> to list commands.</p></div><form id="terminalForm" class="terminal-input-row mono"><label for="terminalInput">guest@leyna:~$</label><input id="terminalInput" autocomplete="off" spellcheck="false" /></form></div>
+  </aside>
+  <script src="script.js"></script>
 </body>
-
 </html>
