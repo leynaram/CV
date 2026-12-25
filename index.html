@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio cybersécurité de Leyna Rahmouni — SOC, DevSecOps, GRC, forensic, IA et automatisation." />
+  <meta name="description" content="Leyna Rahmouni — Cybersecurity portfolio: SOC, DevSecOps, GRC, forensic, AI & automation." />
   <title>Leyna Rahmouni // Cyber Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,140 +11,269 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="networkCanvas" aria-hidden="true"></canvas>
+  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
   <div class="noise" aria-hidden="true"></div>
   <div class="scanline" aria-hidden="true"></div>
+  <div class="glitch-overlay" aria-hidden="true"></div>
 
-  <div id="bootScreen" class="boot-screen" aria-hidden="true">
-    <div class="boot-shell">
-      <p>> INITIALIZING PORTFOLIO_NODE...</p>
-      <p>> LOADING EXPERIENCE_LOGS...</p>
-      <p>> VERIFYING PROJECT_SIGNATURES...</p>
-      <p>> STATUS: <span>ACCESS GRANTED</span></p>
+  <!-- ═══ PHASE 1: FULL-SCREEN HACK TAKEOVER ═══ -->
+  <div id="hackSequence" class="hack-sequence">
+    <div class="hack-stage" id="stage-corrupt">
+      <div class="corrupt-grid" id="corruptGrid"></div>
+    </div>
+    <div class="hack-stage hidden" id="stage-terminal">
+      <div class="hack-terminal">
+        <div class="hack-term-head">
+          <span class="red-dot"></span><span class="yellow-dot"></span><span class="green-dot"></span>
+          <span class="term-title">root@unknown:~</span>
+        </div>
+        <div id="hackTermOutput" class="hack-term-body mono"></div>
+      </div>
+    </div>
+    <div class="hack-stage hidden" id="stage-granted">
+      <div class="granted-content">
+        <div class="granted-skull"><pre>
+     ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+    █               █
+    █   ▄▄▄   ▄▄▄   █
+    █  █ ░ █ █ ░ █  █
+    █   ▀▀▀   ▀▀▀   █
+    █       ▄       █
+    █    ▀▀▀▀▀▀▀    █
+    █               █
+     ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀</pre></div>
+        <h1 class="granted-text">ACCESS GRANTED</h1>
+        <p class="granted-sub">Downloading target profile...</p>
+        <div class="granted-bar"><div class="granted-fill" id="grantedFill"></div></div>
+      </div>
     </div>
   </div>
 
-  <header class="topbar">
-    <a href="#home" class="brand" aria-label="Accueil">
-      <span class="brand-mark">LR</span>
-      <span class="brand-copy"><strong>LEYNA.RAHMOUNI</strong><small>SECURITY_PROFILE // ONLINE</small></span>
-    </a>
-    <nav class="nav">
-      <a href="#about">PROFILE</a><a href="#experience">LOGS</a><a href="#skills">MATRIX</a><a href="#projects">CASES</a><a href="#education">CERTS</a><a href="#contact">CONTACT</a>
-    </nav>
-    <div class="topbar-actions">
-      <button id="recruiterMode" class="ghost-btn" type="button">RECRUITER MODE</button>
-      <button id="terminalToggle" class="terminal-btn" type="button">_ TERMINAL</button>
+  <!-- ═══ MAIN SITE ═══ -->
+  <div id="mainSite" class="main-site hidden-site">
+    <div class="hacker-hud" id="hackerHud">
+      <div class="hud-left mono">
+        <span class="hud-icon">⬡</span>
+        <span>INTRUDER@<strong>LEYNA_SYSTEM</strong></span>
+        <span class="hud-sep">|</span>
+        <span class="hud-status" id="hudStatus">BROWSING FILES...</span>
+      </div>
+      <div class="hud-right mono">
+        <span id="hudTime"></span>
+        <span class="hud-sep">|</span>
+        <span class="hud-conn">■ CONNECTED</span>
+      </div>
     </div>
-  </header>
 
-  <main>
-    <section id="home" class="hero section">
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <div class="eyebrow"><span></span> IDENTITY VERIFIED</div>
-          <p class="mono muted">root@portfolio:~$ whoami</p>
-          <h1>LEYNA<br><span>RAHMOUNI</span></h1>
-          <p class="hero-title">Ingénieure Cybersécurité en formation</p>
-          <p class="hero-text">SOC, DevSecOps, forensic, gestion des vulnérabilités, conformité, IA et automatisation. J'aime construire des systèmes qui relient sécurité, produit et impact opérationnel.</p>
-          <div class="hero-actions">
-            <a href="#projects" class="primary-btn">OPEN CASE FILES</a>
-            <a href="CV_Leyna_Rahmouni.pdf" class="secondary-btn" download>DOWNLOAD CV</a>
-          </div>
-          <div class="quick-links mono">
-            <a href="mailto:leyna.rahmouni@outlook.fr">MAIL</a>
-            <a href="https://www.linkedin.com/in/leynarahmouni" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-            <a href="https://github.com/leynaram" target="_blank" rel="noopener noreferrer">GITHUB</a>
-          </div>
-        </div>
+    <header class="topbar">
+      <a href="#home" class="brand" aria-label="Home">
+        <span class="brand-mark" data-decrypt>LR</span>
+        <span class="brand-copy"><strong data-decrypt>LEYNA.RAHMOUNI</strong><small>SECURITY_PROFILE // COMPROMISED</small></span>
+      </a>
+      <nav class="nav">
+        <a href="#about" data-decrypt>PROFILE</a><a href="#experience" data-decrypt>LOGS</a><a href="#skills" data-decrypt>MATRIX</a><a href="#projects" data-decrypt>CASES</a><a href="#education" data-decrypt>CERTS</a><a href="#contact" data-decrypt>CONTACT</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="recruiterMode" class="ghost-btn" type="button">RECRUITER MODE</button>
+        <button id="terminalToggle" class="terminal-btn" type="button">_ TERMINAL</button>
+      </div>
+    </header>
 
-        <div class="hero-panel reveal">
-          <div class="panel-head"><span>LIVE_SECURITY_PROFILE</span><span class="status-dot">ONLINE</span></div>
-          <div class="identity-card">
-            <div class="avatar-frame">
-              <img src="profile.png" alt="Portrait de Leyna Rahmouni" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-              <div class="avatar-fallback">LR</div>
+    <main>
+      <section id="home" class="hero section">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <div class="file-access mono"><span class="file-icon">📂</span> /home/leyna/identity.sys — <span class="file-status">DECRYPTED</span></div>
+            <p class="mono muted">root@leyna-system:~$ cat /etc/profile</p>
+            <h1 data-decrypt>LEYNA<br><span>RAHMOUNI</span></h1>
+            <p class="hero-title" data-decrypt>Cybersecurity Administrator</p>
+            <p class="hero-text">SOC, DevSecOps, forensic, vulnerability management, compliance, AI & automation. I build systems that bridge security, product and operational impact.</p>
+            <div class="hero-actions">
+              <a href="#projects" class="primary-btn">OPEN CASE FILES</a>
+              <a href="CV_Leyna_Rahmouni.pdf" class="secondary-btn" download>EXFILTRATE CV</a>
             </div>
-            <div><p class="mono small muted">PRIMARY TRACK</p><h2>Cybersecurity / DevSecOps</h2><p class="muted">Paris · France</p></div>
+            <div class="quick-links mono">
+              <a href="mailto:leyna.rahmouni@outlook.fr">MAIL</a>
+              <a href="https://www.linkedin.com/in/leynarahmouni" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+              <a href="https://github.com/leynaram" target="_blank" rel="noopener noreferrer">GITHUB</a>
+            </div>
           </div>
-          <div class="telemetry">
-            <div><span>FOCUS</span><strong>SOC + GRC</strong></div><div><span>STATUS</span><strong>ACTIVE</strong></div><div><span>LANG</span><strong>FR / EN / ES</strong></div><div><span>BUILD</span><strong>2026.08</strong></div>
-          </div>
-          <div class="mini-terminal mono">
-            <p><span>$</span> detect --profile Leyna</p>
-            <p>> threat_analysis............. READY</p><p>> compliance_engine........... READY</p><p>> forensic_mode............... READY</p><p>> automation_stack............ READY</p><p class="cursor-line">> awaiting recruiter input <span class="cursor">█</span></p>
+          <div class="hero-panel reveal">
+            <div class="panel-head"><span>STOLEN_PROFILE_DATA</span><span class="status-dot blink-red">■ BREACHED</span></div>
+            <div class="identity-card">
+              <div class="avatar-frame">
+                <img src="profile.png" alt="Portrait of Leyna Rahmouni" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+                <div class="avatar-fallback">LR</div>
+              </div>
+              <div><p class="mono small muted">TARGET IDENTIFIED</p><h2 data-decrypt>Cybersecurity / DevSecOps</h2><p class="muted">Paris · France</p></div>
+            </div>
+            <div class="telemetry">
+              <div><span>FOCUS</span><strong>SOC + GRC</strong></div>
+              <div><span>THREAT LVL</span><strong class="red">HIGH</strong></div>
+              <div><span>LANG</span><strong>FR / EN / ES</strong></div>
+              <div><span>BUILD</span><strong>2026.12</strong></div>
+            </div>
+            <div class="mini-terminal mono">
+              <p><span class="prompt">$</span> cat /var/log/auth.log | tail -5</p>
+              <p class="warn">Dec 25 13:37:00 sshd: Failed password for root</p>
+              <p class="warn">Dec 25 13:37:01 sshd: Failed password for root</p>
+              <p class="green">Dec 25 13:37:02 sshd: Accepted password for root</p>
+              <p><span class="prompt">$</span> whoami</p>
+              <p class="green">root</p>
+              <p><span class="prompt">$</span> ls /home/leyna/</p>
+              <p>profile/  experience/  skills/  projects/  certs/</p>
+              <p class="typing-line"><span class="prompt">$</span> cat profile/* <span class="cursor">█</span></p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="about" class="section">
-      <div class="section-heading reveal"><p class="mono section-index">01 // PROFILE</p><h2>Security profile</h2><p>Un profil hybride entre sécurité opérationnelle, conformité, développement et automatisation.</p></div>
-      <div class="profile-layout">
-        <article class="glass-card reveal">
-          <p class="mono card-label">PROFILE_SUMMARY.md</p><h3>De la détection à la gouvernance.</h3>
-          <p>Mon parcours m'a amenée à intervenir sur l'analyse SOC, l'investigation forensic, le déploiement et l'exploitation de SIEM, la gestion des vulnérabilités, l'administration d'infrastructures et la conformité réglementaire.</p>
-          <p>J'ai travaillé sur des problématiques liées à PCI DSS, DORA, SWIFT CSP, RGPD, NIS2 et ISO 27001, tout en développant des projets mêlant cybersécurité, IA, APIs et automatisation.</p>
-        </article>
-        <div class="profile-stats reveal"><div class="stat-card"><strong>SOC</strong><span>Alert triage · SIEM · IR</span></div><div class="stat-card"><strong>FORENSIC</strong><span>Logs · IOC · Timeline</span></div><div class="stat-card"><strong>GRC</strong><span>DORA · PCI DSS · ISO 27001</span></div><div class="stat-card"><strong>AUTOMATION</strong><span>Python · APIs · LLM</span></div></div>
-      </div>
-    </section>
+      <section id="about" class="section">
+        <div class="section-heading reveal">
+          <div>
+            <div class="file-access mono"><span class="file-icon">📁</span> /home/leyna/profile/ — <span class="file-status">3 FILES EXTRACTED</span></div>
+            <p class="mono section-index">01 // PROFILE_DUMP</p>
+            <h2 data-decrypt>Security profile</h2>
+          </div>
+          <p>A hybrid profile bridging operational security, compliance, development and automation.</p>
+        </div>
+        <div class="profile-layout">
+          <article class="glass-card reveal">
+            <p class="mono card-label">$ cat PROFILE_SUMMARY.md</p>
+            <h3 data-decrypt>From detection to governance.</h3>
+            <p>My journey has led me through SOC analysis, forensic investigation, SIEM deployment & operations, vulnerability management, infrastructure administration and regulatory compliance.</p>
+            <p>I've worked on challenges related to PCI DSS, DORA, SWIFT CSP, GDPR, NIS2 and ISO 27001, while building projects that blend cybersecurity, AI, APIs and automation.</p>
+          </article>
+          <div class="profile-stats reveal">
+            <div class="stat-card"><strong>SOC</strong><span>Alert triage · SIEM · IR</span></div>
+            <div class="stat-card"><strong>FORENSIC</strong><span>Logs · IOC · Timeline</span></div>
+            <div class="stat-card"><strong>GRC</strong><span>DORA · PCI DSS · ISO 27001</span></div>
+            <div class="stat-card"><strong>AUTOMATION</strong><span>Python · APIs · LLM</span></div>
+          </div>
+        </div>
+      </section>
 
-    <section id="experience" class="section">
-      <div class="section-heading reveal"><p class="mono section-index">02 // EXPERIENCE_LOGS</p><h2>Operational timeline</h2><p>Chaque expérience est présentée comme un journal d'activité.</p></div>
-      <div class="timeline">
-        <article class="timeline-item reveal"><div class="time-node"></div><div class="timeline-meta mono">2025 → NOW // LEMONWAY</div><div class="glass-card"><div class="case-header"><div><p class="mono card-label">LOG_ID: LW-SEC-01</p><h3>Ingénieure Sécurité DevSecOps</h3></div><span class="severity">ACTIVE</span></div><p>Fintech réglementée ACPR.</p><ul><li>Pilotage d'audits de sécurité et suivi des plans de remédiation.</li><li>Gestion des vulnérabilités et travaux de conformité PCI DSS, DORA et SWIFT CSP.</li><li>Analyse SOC, triage d'alertes et participation à la réponse aux incidents.</li><li>Déploiement d'un SIEM Wazuh et d'une infrastructure Wi‑Fi sécurisée.</li></ul></div></article>
-        <article class="timeline-item reveal"><div class="time-node"></div><div class="timeline-meta mono">2024 → 2025 // CARESIDE</div><div class="glass-card"><p class="mono card-label">LOG_ID: CS-RSSI-02</p><h3>Support Logiciel & Chargée de mission RSSI</h3><ul><li>Support applicatif via Jira, priorisation, escalade et clôture selon SLA.</li><li>Contribution à la politique de sécurité et à la rédaction de procédures.</li><li>Gestion des accès, politique de mots de passe et gestion des incidents.</li></ul></div></article>
-        <article class="timeline-item reveal"><div class="time-node"></div><div class="timeline-meta mono">2023 → 2024 // ESSEC</div><div class="glass-card"><p class="mono card-label">LOG_ID: ESSEC-DSO-03</p><h3>DevOps & DevSecOps</h3><ul><li>Déploiement d'un SIEM ELK et création de dashboards de supervision.</li><li>Investigation forensic, corrélation de logs et identification d'IOC.</li><li>Scans Nmap, analyse réseau et durcissement Windows/Linux.</li></ul></div></article>
-      </div>
-    </section>
+      <section id="experience" class="section">
+        <div class="section-heading reveal">
+          <div>
+            <div class="file-access mono"><span class="file-icon">📁</span> /var/log/experience/ — <span class="file-status">LOGS RECOVERED</span></div>
+            <p class="mono section-index">02 // EXPERIENCE_LOGS</p>
+            <h2 data-decrypt>Operational timeline</h2>
+          </div>
+          <p>Each experience is presented as a recovered activity log.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="time-node"></div>
+            <div class="timeline-meta mono">2025 → NOW // LEMONWAY</div>
+            <div class="glass-card">
+              <div class="case-header"><div><p class="mono card-label">$ tail -f /var/log/lemonway.log</p><h3 data-decrypt>Cybersecurity Engineer</h3></div><span class="severity blink-green">● ACTIVE</span></div>
+              <p>ACPR-regulated fintech.</p>
+              <ul><li>Security monitoring, SOC alert analysis and incident response.</li><li>Data leak detection, digital investigations and SIEM development.</li><li>Vulnerability management and regulatory compliance (DORA, PCI DSS, SWIFT CSP).</li><li>AI-assisted security monitoring and threat detection.</li></ul>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="time-node"></div>
+            <div class="timeline-meta mono">2024 → 2025 // HAPPYTAL</div>
+            <div class="glass-card">
+              <p class="mono card-label">$ cat /var/log/happytal.log</p>
+              <h3 data-decrypt>IT Support Specialist & Information Security Assistant</h3>
+              <ul><li>Level 2 and Level 3 technical support.</li><li>Troubleshooting, incident management and security awareness.</li><li>IT project coordination and digital solution deployment.</li><li>Cross-functional team collaboration.</li></ul>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="time-node"></div>
+            <div class="timeline-meta mono">2023 → 2024 // ESSEC</div>
+            <div class="glass-card">
+              <p class="mono card-label">$ zcat /var/log/essec.log.gz</p>
+              <h3 data-decrypt>DevOps & DevSecOps Intern</h3>
+              <ul><li>ELK SIEM deployment and security log analysis.</li><li>Digital investigations and identification of indicators of compromise (IOCs).</li><li>Windows/Linux system hardening and network security assessments.</li></ul>
+            </div>
+          </article>
+        </div>
+      </section>
 
-    <section id="skills" class="section">
-      <div class="section-heading reveal"><p class="mono section-index">03 // CAPABILITY_MATRIX</p><h2>Skill matrix</h2><p>Une lecture rapide des domaines dans lesquels j'interviens.</p></div>
-      <div class="matrix reveal">
-        <div class="matrix-row matrix-head"><span>DOMAIN</span><span>TOOLS / FRAMEWORKS</span><span>LEVEL</span></div>
-        <div class="matrix-row"><span>SOC & SIEM</span><span>Wazuh · ELK · Microsoft Defender · Log analysis</span><span class="meter"><i style="--w:88%"></i></span></div>
-        <div class="matrix-row"><span>FORENSIC</span><span>Timeline · IOC · Windows/Linux logs · Network analysis</span><span class="meter"><i style="--w:82%"></i></span></div>
-        <div class="matrix-row"><span>GRC</span><span>ISO 27001 · PCI DSS · DORA · RGPD · NIS2 · SWIFT CSP</span><span class="meter"><i style="--w:90%"></i></span></div>
-        <div class="matrix-row"><span>INFRA</span><span>Azure · Cloudflare · WAF/DDoS · Nmap · Network admin</span><span class="meter"><i style="--w:78%"></i></span></div>
-        <div class="matrix-row"><span>DEV</span><span>Python · Flask · JavaScript · PHP · HTML/CSS · REST APIs</span><span class="meter"><i style="--w:80%"></i></span></div>
-        <div class="matrix-row"><span>AI / AUTO</span><span>LLM · Groq · Mistral · Agents · API integration</span><span class="meter"><i style="--w:84%"></i></span></div>
-      </div>
-    </section>
+      <section id="skills" class="section">
+        <div class="section-heading reveal">
+          <div>
+            <div class="file-access mono"><span class="file-icon">🔓</span> /etc/leyna/capabilities.conf — <span class="file-status">DECRYPTED</span></div>
+            <p class="mono section-index">03 // CAPABILITY_MATRIX</p>
+            <h2 data-decrypt>Skill matrix</h2>
+          </div>
+          <p>Extracted capability data from the target's system.</p>
+        </div>
+        <div class="matrix reveal">
+          <div class="matrix-row matrix-head"><span>DOMAIN</span><span>TOOLS / FRAMEWORKS</span><span>LEVEL</span></div>
+          <div class="matrix-row"><span>SOC & SIEM</span><span>Wazuh · ELK · Microsoft Defender · Log analysis</span><span class="meter"><i style="--w:88%"></i></span></div>
+          <div class="matrix-row"><span>FORENSIC</span><span>Timeline · IOC · Windows/Linux logs · Network analysis</span><span class="meter"><i style="--w:82%"></i></span></div>
+          <div class="matrix-row"><span>GRC</span><span>ISO 27001 · PCI DSS · DORA · GDPR · NIS2 · SWIFT CSP</span><span class="meter"><i style="--w:90%"></i></span></div>
+          <div class="matrix-row"><span>CLOUD & INFRA</span><span>AWS · Azure · Cloudflare · WAF/DDoS · Nmap</span><span class="meter"><i style="--w:78%"></i></span></div>
+          <div class="matrix-row"><span>DEV</span><span>Python · Flask · JavaScript · PHP · HTML/CSS · REST APIs</span><span class="meter"><i style="--w:80%"></i></span></div>
+          <div class="matrix-row"><span>AI / AUTO</span><span>LLM · Ollama · Dust · Claude · Groq · Mistral · Agents</span><span class="meter"><i style="--w:84%"></i></span></div>
+        </div>
+      </section>
 
-    <section id="projects" class="section">
-      <div class="section-heading reveal"><p class="mono section-index">04 // CASE_FILES</p><h2>Selected case files</h2><p>Des projets techniques présentés comme des dossiers d'investigation.</p></div>
-      <div class="project-filters reveal" role="group" aria-label="Filtres projets"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="cyber">CYBER</button><button class="filter" data-filter="automation">AUTOMATION</button><button class="filter" data-filter="product">PRODUCT</button></div>
-      <div class="case-grid">
-        <article class="case-card reveal" data-category="automation product"><div class="case-number mono">CASE #JP-001</div><div class="case-top"><span>JOBPILOT</span><span class="case-state">CLOSED / V1</span></div><h3>Job search & application tracking</h3><p>Outil local de recherche et suivi de candidatures : recherche multi-source, Kanban, connexion Gmail/Outlook, classification des mails de recrutement et mise à jour automatique du pipeline.</p><div class="tags"><span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>OAuth</span></div><a href="https://github.com/leynaram/JobPilot" target="_blank" rel="noopener noreferrer" class="case-link">OPEN REPOSITORY →</a></article>
-        <article class="case-card reveal" data-category="cyber automation"><div class="case-number mono">CASE #ARIA-002</div><div class="case-top"><span>ARIA</span><span class="case-state">R&D</span></div><h3>Cybersecurity AI Agent</h3><p>Agent IA de cybersécurité intégrant Microsoft Defender, Cloudflare WAF, Jira, OSINT et des modules de conformité RGPD / NIS2 / DORA.</p><div class="tags"><span>Python</span><span>LLM</span><span>APIs</span><span>Security</span></div><a href="#contact" class="case-link">REQUEST DETAILS →</a></article>
-        <article class="case-card reveal" data-category="product automation"><div class="case-number mono">CASE #CC-003</div><div class="case-top"><span>COMMUCARD</span><span class="case-state">FOUNDER</span></div><h3>Digital loyalty SaaS</h3><p>Solution de fidélité digitale avec Apple Wallet, Google Wallet, QR codes, espace commerçant, notifications push et automatisation marketing.</p><div class="tags"><span>Wallet</span><span>API</span><span>SaaS</span><span>Payments</span></div><a href="https://commucard.fr" target="_blank" rel="noopener noreferrer" class="case-link">OPEN PROJECT →</a></article>
-        <article class="case-card reveal" data-category="cyber"><div class="case-number mono">CASE #SOC-004</div><div class="case-top"><span>SOC / SIEM</span><span class="case-state">FIELD WORK</span></div><h3>Detection & investigation</h3><p>Centralisation de logs, détection d'anomalies, triage d'alertes, corrélation multi-source, recherche d'IOC et investigation forensic.</p><div class="tags"><span>Wazuh</span><span>ELK</span><span>IOC</span><span>IR</span></div><a href="#experience" class="case-link">VIEW LOGS →</a></article>
-      </div>
-    </section>
+      <section id="projects" class="section">
+        <div class="section-heading reveal">
+          <div>
+            <div class="file-access mono"><span class="file-icon">📂</span> /home/leyna/projects/ — <span class="file-status warn">CLASSIFIED — NOW PUBLIC</span></div>
+            <p class="mono section-index">04 // CASE_FILES</p>
+            <h2 data-decrypt>Selected case files</h2>
+          </div>
+          <p>Classified project files extracted from the target's workstation.</p>
+        </div>
+        <div class="project-filters reveal" role="group" aria-label="Project filters"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="cyber">CYBER</button><button class="filter" data-filter="automation">AUTOMATION</button><button class="filter" data-filter="product">PRODUCT</button></div>
+        <div class="case-grid">
+          <article class="case-card reveal" data-category="automation product"><div class="case-number mono">CASE #JP-001</div><div class="case-top"><span>JOBPILOT</span><span class="case-state">CLOSED / V1</span></div><h3 data-decrypt>Job search & application tracking</h3><p>Local job search and application tracking tool: multi-source search, Kanban, Gmail/Outlook integration, recruitment email classification and automatic pipeline updates.</p><div class="tags"><span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>OAuth</span></div><a href="https://github.com/leynaram/JobPilot" target="_blank" rel="noopener noreferrer" class="case-link">OPEN REPOSITORY →</a></article>
+          <article class="case-card reveal" data-category="cyber automation"><div class="case-number mono">CASE #ARIA-002</div><div class="case-top"><span>ARIA</span><span class="case-state">R&D</span></div><h3 data-decrypt>Cybersecurity AI Agent</h3><p>AI cybersecurity agent integrating Microsoft Defender, Cloudflare WAF, Jira, OSINT and GDPR / NIS2 / DORA compliance modules.</p><div class="tags"><span>Python</span><span>LLM</span><span>APIs</span><span>Security</span></div><a href="#contact" class="case-link">REQUEST DETAILS →</a></article>
+          <article class="case-card reveal" data-category="product automation"><div class="case-number mono">CASE #CC-003</div><div class="case-top"><span>COMMUCARD</span><span class="case-state">FOUNDER</span></div><h3 data-decrypt>Digital loyalty SaaS</h3><p>Digital loyalty solution with Apple Wallet, Google Wallet, QR codes, merchant dashboard, push notifications and marketing automation.</p><div class="tags"><span>Wallet</span><span>API</span><span>SaaS</span><span>Payments</span></div><a href="https://commucard.fr" target="_blank" rel="noopener noreferrer" class="case-link">OPEN PROJECT →</a></article>
+          <article class="case-card reveal" data-category="cyber"><div class="case-number mono">CASE #SOC-004</div><div class="case-top"><span>SOC / SIEM</span><span class="case-state">FIELD WORK</span></div><h3 data-decrypt>Detection & investigation</h3><p>Log centralization, anomaly detection, alert triage, multi-source correlation, IOC hunting and forensic investigation.</p><div class="tags"><span>Wazuh</span><span>ELK</span><span>IOC</span><span>IR</span></div><a href="#experience" class="case-link">VIEW LOGS →</a></article>
+        </div>
+      </section>
 
-    <section id="education" class="section">
-      <div class="section-heading reveal"><p class="mono section-index">05 // EDUCATION_CERTS</p><h2>Credentials</h2><p>Formation et certifications.</p></div>
-      <div class="credential-grid">
-        <article class="credential reveal"><span class="mono">EDU-01</span><h3>Ingénieure Cybersécurité</h3><p>CyberUniversité / ECE</p><small>2026 — 2028</small></article>
-        <article class="credential reveal"><span class="mono">EDU-02</span><h3>Administrateur Cyber</h3><p>CyberUniversité</p><small>2025 — 2026</small></article>
-        <article class="credential reveal"><span class="mono">EDU-03</span><h3>Double Bachelor</h3><p>Management & Cybersécurité</p><small>CyberManagement School · 2023 — 2025</small></article>
-        <article class="credential reveal"><span class="mono">CERT-01</span><h3>ISO 27001 Lead Auditor</h3><p>Certification</p><small>2026</small></article>
-        <article class="credential reveal"><span class="mono">CERT-02</span><h3>Agile Master</h3><p>Certification obtenue</p><small>2025</small></article>
-        <article class="credential reveal"><span class="mono">CERT-03</span><h3>Security+ / Cisco Pentest</h3><p>En cours</p><small>ACTIVE LEARNING</small></article>
-      </div>
-    </section>
+      <section id="education" class="section">
+        <div class="section-heading reveal">
+          <div>
+            <div class="file-access mono"><span class="file-icon">📄</span> /home/leyna/.credentials — <span class="file-status">EXPOSED</span></div>
+            <p class="mono section-index">05 // EDUCATION_CERTS</p>
+            <h2 data-decrypt>Credentials</h2>
+          </div>
+          <p>Education records and certifications found on disk.</p>
+        </div>
+        <div class="credential-grid">
+          <article class="credential reveal"><span class="mono">EDU-01</span><h3 data-decrypt>Cybersecurity Administrator</h3><p>DataScientest — La Défense</p><small>2025 — 2027</small></article>
+          <article class="credential reveal"><span class="mono">EDU-02</span><h3 data-decrypt>Double Bachelor</h3><p>Management & Cybersecurity</p><small>CyberManagement School · 2022 — 2025</small></article>
+          <article class="credential reveal"><span class="mono">CERT-01</span><h3>ISO 27001 Lead Auditor</h3><p>Certified</p><small>2026</small></article>
+          <article class="credential reveal"><span class="mono">CERT-02</span><h3>Agile Master</h3><p>Certified</p><small>2025</small></article>
+          <article class="credential reveal"><span class="mono">CERT-03</span><h3>Security+ / Cisco Pentest</h3><p>In progress</p><small>ACTIVE LEARNING</small></article>
+        </div>
+      </section>
 
-    <section id="contact" class="section contact-section">
-      <div class="section-heading reveal"><p class="mono section-index">06 // SECURE_CHANNEL</p><h2>Open a channel</h2><p>Une opportunité, une collaboration ou simplement envie d'échanger ?</p></div>
-      <div class="contact-shell reveal"><div><p class="mono muted">connection_status: AVAILABLE</p><h3>Parlons sécurité, produit ou automatisation.</h3><p>Je suis disponible pour échanger autour d'opportunités, de projets techniques et de sujets cybersécurité.</p></div><div class="contact-actions"><a href="mailto:leyna.rahmouni@outlook.fr" class="primary-btn">SEND EMAIL</a><a href="https://www.linkedin.com/in/leynarahmouni" target="_blank" rel="noopener noreferrer" class="secondary-btn">OPEN LINKEDIN</a></div></div>
-    </section>
-  </main>
+      <section id="contact" class="section contact-section">
+        <div class="section-heading reveal">
+          <div>
+            <div class="file-access mono"><span class="file-icon">📡</span> /home/leyna/.ssh/authorized_keys — <span class="file-status green">CHANNEL OPEN</span></div>
+            <p class="mono section-index">06 // SECURE_CHANNEL</p>
+            <h2 data-decrypt>Open a channel</h2>
+          </div>
+          <p>An opportunity, a collaboration, or just want to chat?</p>
+        </div>
+        <div class="contact-shell reveal">
+          <div><p class="mono muted">connection_status: AVAILABLE — firewall accepts YOUR packets</p><h3 data-decrypt>Let's talk security, product or automation.</h3><p>I'm available to discuss opportunities, technical projects and cybersecurity topics. No exploits needed — just reach out.</p></div>
+          <div class="contact-actions"><a href="mailto:leyna.rahmouni@outlook.fr" class="primary-btn">SEND EMAIL</a><a href="https://www.linkedin.com/in/leynarahmouni" target="_blank" rel="noopener noreferrer" class="secondary-btn">OPEN LINKEDIN</a></div>
+        </div>
+      </section>
+    </main>
 
-  <footer><p class="mono">© 2026 LEYNA RAHMOUNI // PORTFOLIO_NODE</p><p class="mono muted">SYSTEM STATUS: OPERATIONAL</p></footer>
+    <footer><p class="mono">© 2026 LEYNA RAHMOUNI // PORTFOLIO_NODE</p><p class="mono muted">SYSTEM STATUS: <span class="warn">COMPROMISED</span> — Intruder still connected</p></footer>
+  </div>
 
   <aside id="terminalPanel" class="terminal-panel" aria-hidden="true">
-    <div class="terminal-window"><div class="terminal-head"><span>portfolio-terminal</span><button id="terminalClose" aria-label="Fermer le terminal">×</button></div><div id="terminalOutput" class="terminal-output mono"><p>Leyna Security Shell v1.0</p><p>Type <strong>help</strong> to list commands.</p></div><form id="terminalForm" class="terminal-input-row mono"><label for="terminalInput">guest@leyna:~$</label><input id="terminalInput" autocomplete="off" spellcheck="false" /></form></div>
+    <div class="terminal-window">
+      <div class="terminal-head"><span>hacker-terminal</span><button id="terminalClose" aria-label="Close terminal">×</button></div>
+      <div id="terminalOutput" class="terminal-output mono"><p>Leyna Security Shell v2.0 — <span class="warn">BREACHED EDITION</span></p><p>Type <strong>help</strong> to list commands.</p></div>
+      <form id="terminalForm" class="terminal-input-row mono"><label for="terminalInput">hacker@leyna:~$</label><input id="terminalInput" autocomplete="off" spellcheck="false" /></form>
+    </div>
   </aside>
   <script src="script.js"></script>
 </body>
